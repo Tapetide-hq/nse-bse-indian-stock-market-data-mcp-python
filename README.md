@@ -24,6 +24,7 @@
   <a href="#works-with">Client Setup Guides</a> •
   <a href="#tools">65 Tools</a> •
   <a href="#example-prompts">Example Prompts</a> •
+  <a href="#common-questions">Questions</a> •
   <a href="https://pypi.org/project/tapetide-mcp/">PyPI</a> •
   <a href="https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp">Node.js version</a>
 </p>
@@ -475,7 +476,7 @@ and this Python bridge) — they follow your plan, not your transport.
 |-------|-----------|------------|
 | Per day | 100 tool calls, for the first 7 days after signup | Per your plan, see [tapetide.com/pricing](https://tapetide.com/pricing) |
 | After the first 7 days | Tool calls need a paid plan | No time limit |
-| Per calendar month | No monthly cap | Per your plan (unlimited on enterprise) |
+| Per calendar month | No monthly cap | Per your plan (custom on Enterprise) |
 | Burst | 60 tool calls per minute | 60 tool calls per minute |
 
 Only **successful tool calls** consume quota. Protocol traffic (`initialize`, `tools/list`) and
@@ -486,6 +487,28 @@ message naming the binding cap and its reset time, so your assistant relays it i
 Responses carry `X-RateLimit-Reset`, and denials add `Retry-After`. The numeric quota itself is not
 exposed as a header — check current usage at
 [tapetide.com/settings/tokens](https://tapetide.com/settings/tokens).
+
+## Common questions
+
+### Is this the official NSE or BSE MCP server?
+
+No. Tapetide is an independent company and is not part of NSE or BSE. It is an MCP server for company research on NSE and BSE stocks: financials, shareholding, a stock screener, FII/DII flows, options and filings. To choose between servers, see [MCP servers for the Indian stock market compared](https://tapetide.com/mcp/compare).
+
+### How do I connect Indian stock market data to Claude?
+
+Open the [Tapetide listing in Claude's directory](https://claude.ai/directory/connectors/tapetide), press Connect and sign in with Google. There is no package to install, no token to create and no code to write. For ChatGPT, follow the [ChatGPT setup guide](https://tapetide.com/mcp/chatgpt).
+
+### Is it free?
+
+You get 100 tool calls a day for the first 7 days after you sign up, with no card. After that, tool calls need a [paid plan](https://tapetide.com/pricing).
+
+### Can it buy or sell shares?
+
+No. No tool places an order. The only things it can change are the portfolios and watchlists in your own Tapetide account.
+
+### Does it cover BSE-only and SME companies?
+
+Yes. It covers about 8,000 NSE and BSE companies, SME listings included. Search by name, symbol, BSE code or ISIN.
 
 ## Troubleshooting
 
