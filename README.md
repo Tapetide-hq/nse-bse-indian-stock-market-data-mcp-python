@@ -48,7 +48,7 @@ This is the Python distribution, for setups that already run Python or `uv` and 
 claude mcp add tapetide -e TAPETIDE_TOKEN=your_token_here -- uvx tapetide-mcp
 ```
 
-**65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Python 3.10+, zero dependencies** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for 16 clients](https://tapetide.com/mcp)
+**65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Python 3.10+, zero dependencies** · **You can start on the free plan** · [Setup guides for 16 clients](https://tapetide.com/mcp)
 
 ## What you can ask
 
@@ -59,7 +59,7 @@ claude mcp add tapetide -e TAPETIDE_TOKEN=your_token_here -- uvx tapetide-mcp
   </picture>
 </p>
 
-**Want to test a trading strategy?** Use the [Strategy Backtesting MCP](https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp): options, futures and stocks on past NSE and BSE prices, with fees and every trade. Install it with `uvx indian-stock-market-backtesting-mcp`, or see [tapetide.com/backtest](https://tapetide.com/backtest). It needs a paid plan.
+**Want to test a trading strategy?** Use the [Strategy Backtesting MCP](https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp): options, futures and stocks on past NSE and BSE prices, with fees and every trade. Install it with `uvx indian-stock-market-backtesting-mcp`, or see [tapetide.com/backtest](https://tapetide.com/backtest). It works on the free plan too.
 
 ## Works with
 
@@ -138,29 +138,9 @@ env = { TAPETIDE_TOKEN = "your_token_here" }
 
 ### No local install at all
 
-Chat apps (claude.ai, chatgpt.com, Grok, Gemini) can connect straight to the remote server — add `https://mcp.tapetide.com/mcp` as a custom connector and sign in with Google.
+Chat apps (claude.ai, chatgpt.com, Grok, Gemini) can connect directly: add `https://mcp.tapetide.com/mcp` as a custom connector and sign in with Google.
 
 > **Python 3.10+** required for the local option.
-
-## How It Works
-
-```
-┌─────────────────┐   stdio (JSON-RPC)   ┌──────────────────┐     HTTPS      ┌─────────────────────┐
-│  AI Assistant   │ ◄──────────────────► │  tapetide-mcp    │ ◄────────────► │  mcp.tapetide.com   │
-│  (Claude, etc.) │                      │  (this package)  │                │  (remote server)    │
-└─────────────────┘                      └──────────────────┘                └─────────────────────┘
-```
-
-The package is a lightweight stdio bridge. It:
-
-- Reads JSON-RPC from stdin, forwards it to the remote Tapetide MCP server, writes responses to stdout
-- Auto-detects framing: newline-delimited JSON or Content-Length framed
-- Exchanges your refresh token for a 1-hour access token and refreshes it before expiry
-- Unwraps SSE responses from the remote server
-- Identifies your MCP client to the remote via `User-Agent`, echoes the negotiated protocol version, and replays the `Mcp-Session-Id`
-- Warns on stderr when the server rate-limits a call
-
-All tools run on the remote server. Because the bridge forwards JSON-RPC verbatim, new tools are available the moment they ship — no package upgrade needed.
 
 ## Authentication
 
@@ -467,27 +447,6 @@ recover in the same turn — but new integrations should use the replacement dir
 | `TAPETIDE_MCP_URL` | No | `https://mcp.tapetide.com` | Override remote server URL |
 | `TAPETIDE_DEBUG` | No | `0` | Set to `1` for debug logging to stderr |
 
-## Rate Limits
-
-Limits are per Tapetide account and identical across all three access methods (OAuth, remote token,
-and this Python bridge) — they follow your plan, not your transport.
-
-| Scope | Free plan | Paid plans |
-|-------|-----------|------------|
-| Per day | 100 tool calls, for the first 7 days after signup | Per your plan, see [tapetide.com/pricing](https://tapetide.com/pricing) |
-| After the first 7 days | Tool calls need a paid plan | No time limit |
-| Per calendar month | No monthly cap | Per your plan (custom on Enterprise) |
-| Burst | 60 tool calls per minute | 60 tool calls per minute |
-
-Only **successful tool calls** consume quota. Protocol traffic (`initialize`, `tools/list`) and
-burst-denied calls are free. Daily and monthly windows reset on IST boundaries.
-
-When a limit is hit, the server replies with a normal JSON-RPC result carrying `isError: true` and a
-message naming the binding cap and its reset time, so your assistant relays it instead of retrying.
-Responses carry `X-RateLimit-Reset`, and denials add `Retry-After`. The numeric quota itself is not
-exposed as a header — check current usage at
-[tapetide.com/settings/tokens](https://tapetide.com/settings/tokens).
-
 ## Common questions
 
 ### Is this the official NSE or BSE MCP server?
@@ -500,7 +459,7 @@ Open the [Tapetide listing in Claude's directory](https://claude.ai/directory/co
 
 ### Is it free?
 
-You get 100 tool calls a day for the first 7 days after you sign up, with no card. After that, tool calls need a [paid plan](https://tapetide.com/pricing).
+You can start on the free plan, with no card.
 
 ### Can it buy or sell shares?
 
