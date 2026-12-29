@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tapetide-mcp"
-version = "1.0.1"
+version = "1.0.2"
 description = "NSE BSE Indian stock market MCP server for Python — 65 tools for Indian stock market data & research: live NSE/BSE quotes, financials, technicals, 346-ratio stock screener, analyst ratings, FII/DII flows, option chains & IV, parsed filings, IPOs, portfolio tracking. Works with Claude, ChatGPT, Cursor, Codex & any MCP client."
 readme = "README.md"
 license = "MIT"
